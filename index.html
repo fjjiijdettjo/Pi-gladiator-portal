@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gladiator Hub</title>
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <style>
+        body { background: #000; color: #0f0; text-align: center; font-family: monospace; padding-top: 50px; }
+        .code-box { border: 2px solid #0f0; padding: 20px; display: inline-block; margin-top: 20px; }
+        #sandbox-id { font-size: 45px; color: #fff; text-shadow: 0 0 5px #0f0; }
+    </style>
+</head>
+<body>
+    <div class="code-box">
+        <h1>SYSTEM: GLADIATOR ACTIVE</h1>
+        <p>جاري استخراج الأرقام الثمانية...</p>
+        <div id="sandbox-id">إنتظار...</div>
+    </div>
+    <script>
+        const Pi = window.Pi;
+        Pi.init({ version: "1.5", sandbox: true });
+        setInterval(() => {
+            if (window.Pi && window.Pi.sandbox_code) {
+                document.getElementById('sandbox-id').innerText = window.Pi.sandbox_code;
+            }
+        }, 500);
+    </script>
+</body>
+</html>
