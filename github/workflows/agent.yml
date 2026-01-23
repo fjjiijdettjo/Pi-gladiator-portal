@@ -1,0 +1,31 @@
+name: Gladiator Victory Agent
+on:
+  push:
+    branches: [ "رئيسي" ]
+  workflow_dispatch:
+
+jobs:
+  organize-files:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Deploy to Root
+        run: |
+          echo "Executing Gladiator Strategic Command..."
+          # نقل ملف index.html من المجلد الفرعي إلى الجذر آلياً
+          if [ -f "برنامج/تطبيق/index.html" ]; then
+            cp برنامج/تطبيق/index.html index.html
+            echo "Success: index.html moved to Root!"
+          fi
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "Gladiator-Agent"
+          git config --global user.email "agent@gladiator.victory"
+          git add index.html
+          git commit -m "Strategic Update: File moved to Root for Pi Compliance" || echo "No changes to commit"
+          git push
